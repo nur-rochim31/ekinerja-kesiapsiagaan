@@ -1,13 +1,6 @@
-/**
- * Vercel Serverless API Proxy untuk Google Apps Script (E-Kinerja V3.1)
- * Menghindari masalah CORS di Browser (Vercel) & WebView (APK Android),
- * serta menjaga URL deployment Google Apps Script tetap aman di Environment Variable Vercel.
- */
-
 const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzaPK9s73_R2zWMBV76Z7cy-mvikWZul5XNJN3OhcmprhEriyihgQvlBbrZRVZPDwX9cg/exec';
 
 module.exports = async function handler(req, res) {
-  // Header CORS agar dapat diakses dari Vercel, Capacitor APK, maupun localhost
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -68,7 +61,6 @@ module.exports = async function handler(req, res) {
       const json = JSON.parse(text);
       return res.status(200).json(json);
     } catch (parseErr) {
-      // Biasanya terjadi jika Web App GAS belum di-deploy dengan akses "Anyone / Siapa saja"
       const isHtml = /^\s*</.test(text);
       return res.status(502).json({
         status: 'error',
@@ -85,4 +77,4 @@ module.exports = async function handler(req, res) {
       message: 'Gagal menghubungi server Google Apps Script: ' + (err && err.message ? err.message : String(err))
     });
   }
-}
+};
