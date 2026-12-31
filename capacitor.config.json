@@ -1,0 +1,13 @@
+{
+  "appId": "go.id.basarnas.kesiapsiagaan.ekinerja",
+  "appName": "E-Kinerja Kesiapsiagaan",
+  "webDir": "public",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ekinerja-kesiapsiagaan",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Aplikasi E-Kinerja Direktorat Kesiapsiagaan - Badan Nasional Pencarian dan Pertolongan (Web, PWA, Vercel & Android APK)",
+  "scripts": {
+    "dev": "npx vercel dev",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open:android": "npx cap open android",
+    "apk:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "apk:release": "npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
