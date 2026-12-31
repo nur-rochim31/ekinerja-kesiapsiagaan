@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "functions": {
-    "api/gas.js": {
-      "maxDuration": 30
-    }
-  },
   "headers": [
     {
       "source": "/sw.js",
@@ -20,9 +15,5 @@
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/$1" }
   ]
 }
