@@ -1,0 +1,71 @@
+name: Build Android APK (E-Kinerja)
+
+on:
+  workflow_dispatch:
+    inputs:
+      vercel_url:
+        description: "URL Aplikasi Vercel Anda (contoh: https://ekinerja-anda.vercel.app)"
+        required: true
+        type: string
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17 (Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Inject Vercel API URL into public/config.js
+        env:
+          INPUT_VERCEL_URL: ${{ github.event.inputs.vercel_url }}
+        run: |
+          CLEAN_URL="${INPUT_VERCEL_URL%/}"
+          cat <<EOF > public/config.js
+          window.EKINERJA_CONFIG = {
+            apiUrl: "${CLEAN_URL}/api/gas"
+          };
+          EOF
+          echo "Configured API URL: ${CLEAN_URL}/api/gas"
+
+      - name: Initialize & Sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Set Android App Icon & Internet Permission
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp public/icons/icon-512.png android/app/src/main/res/drawable/app_icon.png || true
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: E-Kinerja-Kesiapsiagaan-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
